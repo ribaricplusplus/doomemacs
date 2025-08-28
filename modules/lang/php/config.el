@@ -139,29 +139,6 @@
   :mode "\\.hh\\'")
 
 
-(use-package! composer
-  :defer t
-  :init
-  (setq composer-directory-to-managed-file (file-name-concat doom-etc-dir "composer/"))
-  (defvar +php-common-mode-map (make-sparse-keymap))
-  (map! :map +php-common-mode-map
-        "c" #'composer
-        "i" #'composer-install
-        "r" #'composer-require
-        "u" #'composer-update
-        "d" #'composer-dump-autoload
-        "s" #'composer-run-script
-        "v" #'composer-run-vendor-bin-command
-        "o" #'composer-find-json-file
-        "l" #'composer-view-lock-file)
-  (map! :after php-mode
-        :map php-mode-map
-        :desc "composer" "c" +php-common-mode-map)
-  (map! :after php-ts-mode
-        :map php-ts-mode-map
-        :desc "composer" "c" +php-common-mode-map))
-
-
 ;;
 ;; Projects
 
